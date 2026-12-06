@@ -33,24 +33,23 @@ A console-based Bank Management System developed using Core Java. This project d
 ## Project Structure
 
 BankManagementSystem/
-│
-├── Customer.java
-├── BankAccount.java
-├── SavingAccount.java
-├── CurrentAccount.java
-├── Bank.java
-├── InvalidAmountException.java
-├── InsufficientBalanceException.java
-└── Main.java
-```
+
+ Customer.java
+ BankAccount.java
+ SavingAccount.java
+ CurrentAccount.java
+ Bank.java
+ InvalidAmountException.java
+ InsufficientBalanceException.java
+ Main.java
+
 
 ## How to Run
 
 1. Clone this repository:
 
-   ```bash
    git clone https://github.com/vandana-gariya/BankManagementSystem
-   ```
+
 
 2. Open the project in your preferred Java IDE.
 
