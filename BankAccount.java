@@ -1,4 +1,4 @@
-public class BankAccount {
+public abstract class BankAccount {
     private String accountNumber;
     private Customer accountHolder;
     private double balance;
@@ -30,11 +30,11 @@ public class BankAccount {
         return accountNumber;
     }
 
-    public void withdraw(double amount) {
+    public void withdraw(double amount) throws InsufficientBalanceException {
         if (amount <= 0) {
-            System.out.println("Invalid withdrawl amount!");
+            throw new IllegalArgumentException("Invalid withdrawl amount!");
         } else if (amount > balance) {
-            System.out.println("Insufficient balance!");
+            throw new InsufficientBalanceException("Balance is insufficient!");
         } else {
             System.out.println("Withdrawing:" + amount);
             balance -= amount;
@@ -42,9 +42,9 @@ public class BankAccount {
         }
     }
 
-    public void deposit(double amount) {
+    public void deposit(double amount) throws InvalidAmountException {
         if (amount <= 0) {
-            System.out.println("Amount is Invaild!");
+            throw new InvalidAmountException("Amount is Invalid!");
         } else {
             System.out.println("Depositing:" + amount);
             balance += amount;
@@ -53,37 +53,7 @@ public class BankAccount {
 
     }
 
-    public static void main(String[] args) {
-        System.out.println("----------Bank Account----------");
+    public abstract double calculateCharges();
 
-        // Customer customer = new Customer("Vandana", 1001, " gariya@gmail.com");
-        // try {
-        //     BankAccount obj = new BankAccount("1001", 2000, customer);
-        //     obj.displayAccountDetails();
-        //     obj.withdraw(1000);
-        // } catch (IllegalArgumentException e) {
-        //     System.out.println("Account creation failed:" + e.getMessage());
-        // }
-
-        Customer c1 = new Customer("Vandana", 1001, "gariya@gmail.com");
-        Customer c2 = new Customer("Rahul", 1002, "rahul@gmail.com");
-
-        BankAccount a1 = new BankAccount("101", 2000, c1);
-        BankAccount a2 = new BankAccount("102", 3000, c2);
-
-        Bank bank = new Bank();
-
-        bank.addAccount(a1);
-        bank.addAccount(a2);
-        bank.addAccount(null);
-
-        BankAccount result = bank.findAccountNumber("102");
-
-        if (result != null) {
-            result.displayAccountDetails();
-        } else {
-            System.out.println("Account not found!");
-        }
-
-    }
+    
 }
